@@ -42,12 +42,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const titleNode = document.querySelector("#category-title");
     if (titleNode) titleNode.textContent = title;
     document.title = title + " — Video Lupi Studio";
-    const makeCards = (container, prefix) => {
-      container.innerHTML = Array.from({length:8}, (_,i) => `
-        <article class="media-placeholder"><span class="media-icon" aria-hidden="true">🎦</span><strong>${prefix} ${i+1}</strong><small>KONTEN SEGERA HADIR</small></article>`).join("");
+    const makeEmptyState = (container, message) => {
+      container.innerHTML = `<p class="collection-empty" role="status">${message}</p>`;
     };
-    makeCards(videoEdu, "Video Edukasi");
-    makeCards(videoFun, "Video Hiburan");
+    makeEmptyState(videoEdu, "Video edukasi untuk kategori ini belum tersedia.");
+    makeEmptyState(videoFun, "Video hiburan untuk kategori ini belum tersedia.");
   }
 
   const bookRoot = document.querySelector("#book-categories");
@@ -70,7 +69,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const renderLevel = (heading, subtitle, subjects, premium) => `
       <section class="book-level ${premium ? "premium" : ""}">
         <div class="book-level-heading"><h2>${heading}</h2><p>${subtitle}</p></div>
-        ${subjects.map(name => `<article class="subject-block"><div class="subject-heading"><span aria-hidden="true">${icons[name] || "📚"}</span><h3>${name}</h3></div><div class="book-rail">${Array.from({length:7},(_,i)=>`<div class="book-cover"><span aria-hidden="true">${premium?"📘":"📖"}</span><small>${name}<br>BUKU ${i+1}</small></div>`).join("")}</div></article>`).join("")}
+        ${subjects.map(name => `<article class="subject-block"><div class="subject-heading"><span aria-hidden="true">${icons[name] || "📚"}</span><h3>${name}</h3></div><p class="collection-empty">Buku untuk mata pelajaran ini belum tersedia.</p></article>`).join("")}
       </section>`;
     bookRoot.innerHTML = renderLevel("📗 Buku Dasar","Materi inti • Gratis",selected.free,false) + renderLevel("⭐ Buku Premium","Pelajaran ekstra • Khusus Premium",selected.premium,true);
   }
