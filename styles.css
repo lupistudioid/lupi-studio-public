@@ -222,3 +222,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offs
 
 /* Status konten kosong pada koleksi */
 .collection-empty{margin:0;padding:16px 18px;border:1px dashed #cbd9dc;border-radius:12px;background:#ffffffa8;color:#607581;font-size:13px;line-height:1.5}
+
+/* Status koleksi aplikasi yang belum tersedia */
+.app-empty{min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:24px;text-align:center;background:#fffaf0;border:1px dashed #e5cdb5;border-radius:18px;color:var(--muted)}
+.app-empty>span{font-size:28px}
+.app-empty strong{color:var(--navy);font-size:16px}
+.app-empty p{margin:0;font-size:13px;line-height:1.5}
