@@ -42,11 +42,16 @@ document.addEventListener("DOMContentLoaded", () => {
     const titleNode = document.querySelector("#category-title");
     if (titleNode) titleNode.textContent = title;
     document.title = title + " — Video Lupi Studio";
-    const makeEmptyState = (container, message) => {
-      container.innerHTML = `<p class="collection-empty" role="status">${message}</p>`;
+    const makeUnavailableCard = (container, icon, label) => {
+      container.innerHTML = `
+        <article class="media-placeholder" role="status">
+          <span class="media-icon" aria-hidden="true">${icon}</span>
+          <strong>${label}</strong>
+          <small>SEGERA HADIR</small>
+        </article>`;
     };
-    makeEmptyState(videoEdu, "Video edukasi untuk kategori ini belum tersedia.");
-    makeEmptyState(videoFun, "Video hiburan untuk kategori ini belum tersedia.");
+    makeUnavailableCard(videoEdu, "📚", "Video edukasi belum tersedia");
+    makeUnavailableCard(videoFun, "🎈", "Video hiburan belum tersedia");
   }
 
   const bookRoot = document.querySelector("#book-categories");
@@ -69,7 +74,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const renderLevel = (heading, subtitle, subjects, premium) => `
       <section class="book-level ${premium ? "premium" : ""}">
         <div class="book-level-heading"><h2>${heading}</h2><p>${subtitle}</p></div>
-        ${subjects.map(name => `<article class="subject-block"><div class="subject-heading"><span aria-hidden="true">${icons[name] || "📚"}</span><h3>${name}</h3></div><p class="collection-empty">Buku untuk mata pelajaran ini belum tersedia.</p></article>`).join("")}
+        ${subjects.map(name => `<article class="subject-block"><div class="subject-heading"><span aria-hidden="true">${icons[name] || "📚"}</span><h3>${name}</h3></div><div class="book-rail" aria-label="Koleksi buku ${name}"><div class="book-cover" role="status"><span aria-hidden="true">📖</span><strong>Buku belum tersedia</strong><small>SEGERA HADIR</small></div></div></article>`).join("")}
       </section>`;
     bookRoot.innerHTML = renderLevel("📗 Buku Dasar","Materi inti • Gratis",selected.free,false) + renderLevel("⭐ Buku Premium","Pelajaran ekstra • Khusus Premium",selected.premium,true);
   }
