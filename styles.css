@@ -219,3 +219,6 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offs
 .hero-welcome .hero-caption{margin:0;max-width:300px;text-align:center;line-height:1.45}
 @media(max-width:640px){.hero-welcome{gap:9px}.hero-welcome img{width:88px;height:88px;flex-basis:88px;border-radius:18px}.hero-welcome .hero-caption{font-size:13px;padding:10px 12px}}
 @media(max-width:380px){.hero-welcome{gap:7px}.hero-welcome img{width:74px;height:74px;flex-basis:74px}.hero-welcome .hero-caption{font-size:12px;padding:9px 10px}}
+
+/* Status konten kosong pada koleksi */
+.collection-empty{margin:0;padding:16px 18px;border:1px dashed #cbd9dc;border-radius:12px;background:#ffffffa8;color:#607581;font-size:13px;line-height:1.5}
